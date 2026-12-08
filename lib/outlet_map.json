@@ -1233,5 +1233,43 @@
         "size": 43.0
       }
     }
+  },
+  {
+    "id": "on-cloud-x4-light-blue-44_5",
+    "title": "On Cloud X4 Light blue",
+    "size": 44.5,
+    "outlet": {
+      "station": {
+        "productId": 9309385359531,
+        "title": "On Cloud X4 Light blue",
+        "handle": "on-cloud-x4-light-blue-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/9FD1C381-90F0-4621-9DC2-323FB99CED88_4aa42981-fcfa-44c5-9552-c8be32e24df0.jpg?v=1796745514",
+        "variantId": 49108302594219,
+        "variantTitle": "44.5",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 44.5
+      }
+    }
+  },
+  {
+    "id": "on-cloudmonster-blue-36_0",
+    "title": "On Cloudmonster blue",
+    "size": 36.0,
+    "outlet": {
+      "station": {
+        "productId": 9309385392299,
+        "title": "On Cloudmonster blue",
+        "handle": "on-cloudmonster-blue-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/B5AA6439-125C-49FD-9110-25432EF2BB42_13c88ac6-bb43-443a-a424-48f466acd6c6.jpg?v=1796745519",
+        "variantId": 49108302626987,
+        "variantTitle": "36",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 36.0
+      }
+    }
   }
 ]
