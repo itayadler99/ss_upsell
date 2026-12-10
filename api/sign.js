@@ -94,9 +94,9 @@ module.exports = async (req, res) => {
           variantId: Number(variantId),
           quantity: 1,
           discount: {
-            value: DISCOUNT_PCT,
+            value: offer.discountPct,
             valueType: 'percentage',
-            title: `הנחת זוג שני ${DISCOUNT_PCT}%`,
+            title: `הנחת זוג שני ${offer.discountPct}%`,
           },
         },
       ];
@@ -104,7 +104,7 @@ module.exports = async (req, res) => {
       summary =
         `🎉 ${offer.shop} אפסייל: לקוח לחץ הוסיפו להזמנה\n` +
         `${offer.productTitle} מידה ${picked.title}\n` +
-        `${picked.price} ₪ ⟵ ${Math.round(picked.price * (100 - DISCOUNT_PCT)) / 100} ₪`;
+        `${picked.price} ₪ ⟵ ${Math.round(picked.price * (100 - offer.discountPct)) / 100} ₪`;
     }
 
     const signed = jwt.sign(
