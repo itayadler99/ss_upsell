@@ -1,5 +1,5 @@
-// Shipping labels for a pair that ships from Itay's home: a sender page (store logo) and a
-// recipient page, as A4 PNGs his mother prints. The postal code is always filled: when the
+// Shipping label for a pair that ships from Itay's home: the recipient page only (Itay,
+// 14.12: no sender/logo page), as an A4 PNG his mother prints. The postal code is always filled: when the
 // order has none it is looked up by street + number + city (b144 maps, which shows the
 // Israel Post zip per house). A label without a house number or a zip is not sent to her -
 // it goes to Itay to complete, since a wrong label means a lost parcel.
@@ -82,7 +82,7 @@ async function makeLabels(order, shopDomain) {
     `--screenshot=${png}`,
     `file://${html}`,
   ], { stdio: 'ignore', timeout: 60000 });
-  return { files: [SENDER[shopDomain], png], complete: !missing.length, zip, missing, firstName: a.first_name, city: a.city };
+  return { files: [png], complete: !missing.length, zip, missing, firstName: a.first_name, city: a.city };
 }
 
 module.exports = { makeLabels, lookupZip, splitStreet };

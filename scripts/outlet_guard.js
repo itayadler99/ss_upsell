@@ -226,7 +226,7 @@ async function tell(text, recipient = ME, mediaPath) {
       const L = await makeLabels(f.order, f.domain);
       let sent;
       if (L.complete) {
-        sent = await tell(`אמא, עוד חבילה אחת (${L.firstName || ''}, ${L.city || ''}) - שני דפים 🙏`, MOM);
+        sent = await tell(`אמא, עוד חבילה אחת (${L.firstName || ''}, ${L.city || ''}) 🙏`, MOM);
         for (const file of L.files) sent = (await tell('', MOM, file)) && sent;
       } else {
         sent = await tell(`מדבקות ${f.order.name} לא נשלחו לאמא - חסר ${L.missing.join(' + ')}. צריך להשלים מול הלקוח.`, ME);
