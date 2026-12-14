@@ -21,6 +21,9 @@ const ME = '972542383620';
 // her pick list, or the customer gets two identical shoes and we pay for one of them twice.
 const TIMI = '78706030694569@lid';
 const MEDIA = path.join(process.env.HOME, '.ss_outlet_guard_media');
+// Itay's mother prints the labels for pairs shipped from home.
+const MOM = '972544488190';
+const { makeLabels } = require('./labels');
 const LOOKBACK_HOURS = 6;
 const MAX_LOOKBACK_DAYS = 7;
 const STATE = path.join(process.env.HOME, '.ss_outlet_guard.json');
@@ -100,10 +103,11 @@ async function tell(text, recipient = ME, mediaPath) {
   const already = new Set(await stock.soldIds());
   const handled = new Set(saved.handled || []);
   const timiSent = new Set(saved.timiSent || []);
+  const labelsSent = new Set(saved.labelsSent || []);
   const save = () =>
     fs.writeFileSync(
       STATE,
-      JSON.stringify({ handled: [...handled].slice(-500), timiSent: [...timiSent].slice(-500), lastOk: startedAt })
+      JSON.stringify({ handled: [...handled].slice(-500), timiSent: [...timiSent].slice(-500), labelsSent: [...labelsSent].slice(-500), lastOk: startedAt })
     );
 
   const found = [];
@@ -116,7 +120,8 @@ async function tell(text, recipient = ME, mediaPath) {
         const tag = `${domain}:${order.id}:${li.variant_id}`;
         // A handled pair comes back only while Timi has not been told yet (bridge was down).
         const fresh = !handled.has(tag);
-        if (!fresh && timiSent.has(`${domain}:${order.id}`)) continue;
+        const ok = `${domain}:${order.id}`;
+        if (!fresh && timiSent.has(ok) && labelsSent.has(ok)) continue;
         found.push({ ...hit, order, li, domain, tag, cfg, fresh });
       }
     }
@@ -207,6 +212,31 @@ async function tell(text, recipient = ME, mediaPath) {
     }
     if (ok) timiSent.add(k);
     console.log('timi', k, ok);
+  }
+
+  // Labels: once per order. Complete (house number + zip, looked up when the order has
+  // none) -> straight to mom. Anything missing -> to Itay with what is missing.
+  const labelOrders = new Map();
+  for (const f of found) {
+    const k = `${f.domain}:${f.order.id}`;
+    if (!labelsSent.has(k) && !labelOrders.has(k)) labelOrders.set(k, f);
+  }
+  for (const [k, f] of labelOrders) {
+    try {
+      const L = await makeLabels(f.order, f.domain);
+      let sent;
+      if (L.complete) {
+        sent = await tell(`אמא, עוד חבילה אחת (${L.firstName || ''}, ${L.city || ''}) - שני דפים 🙏`, MOM);
+        for (const file of L.files) sent = (await tell('', MOM, file)) && sent;
+      } else {
+        sent = await tell(`מדבקות ${f.order.name} לא נשלחו לאמא - חסר ${L.missing.join(' + ')}. צריך להשלים מול הלקוח.`, ME);
+        for (const file of L.files) sent = (await tell('', ME, file)) && sent;
+      }
+      if (sent) labelsSent.add(k);
+      console.log('labels', k, L.complete ? 'mom' : 'itay', L.zip, sent);
+    } catch (e) {
+      console.error('labels failed', k, String(e.message || e));
+    }
   }
 
   save();
