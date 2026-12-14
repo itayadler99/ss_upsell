@@ -17,6 +17,10 @@ const { SHOPS, resolve } = require('../lib/shops');
 
 const MAP = require('../lib/outlet_map.json');
 const ME = '972542383620';
+// Timi fulfils every regular order. A pair that ships from Itay's home must be pulled from
+// her pick list, or the customer gets two identical shoes and we pay for one of them twice.
+const TIMI = '78706030694569@lid';
+const MEDIA = path.join(process.env.HOME, '.ss_outlet_guard_media');
 const LOOKBACK_HOURS = 6;
 const MAX_LOOKBACK_DAYS = 7;
 const STATE = path.join(process.env.HOME, '.ss_outlet_guard.json');
@@ -64,13 +68,15 @@ async function retire(shopDomain, productId, variantId) {
   if (!d.ok) throw new Error(`delete variant ${shopDomain} ${variantId} ${d.status} ${await d.text()}`);
 }
 
-async function tell(text) {
+async function tell(text, recipient = ME, mediaPath) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
+      const body = { recipient, message: text };
+      if (mediaPath) body.media_path = mediaPath;
       const r = await fetch('http://localhost:8080/api/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ recipient: ME, message: text }),
+        body: JSON.stringify(body),
       });
       if (r.ok) return true;
     } catch (e) {
@@ -93,8 +99,12 @@ async function tell(text) {
   const since = new Date(from).toISOString();
   const already = new Set(await stock.soldIds());
   const handled = new Set(saved.handled || []);
+  const timiSent = new Set(saved.timiSent || []);
   const save = () =>
-    fs.writeFileSync(STATE, JSON.stringify({ handled: [...handled].slice(-500), lastOk: startedAt }));
+    fs.writeFileSync(
+      STATE,
+      JSON.stringify({ handled: [...handled].slice(-500), timiSent: [...timiSent].slice(-500), lastOk: startedAt })
+    );
 
   const found = [];
   for (const domain of Object.keys(SHOPS)) {
@@ -104,8 +114,10 @@ async function tell(text) {
         const hit = variantIndex.get(String(li.variant_id));
         if (!hit) continue;
         const tag = `${domain}:${order.id}:${li.variant_id}`;
-        if (handled.has(tag)) continue;
-        found.push({ ...hit, order, li, domain, tag, cfg });
+        // A handled pair comes back only while Timi has not been told yet (bridge was down).
+        const fresh = !handled.has(tag);
+        if (!fresh && timiSent.has(`${domain}:${order.id}`)) continue;
+        found.push({ ...hit, order, li, domain, tag, cfg, fresh });
       }
     }
   }
@@ -117,7 +129,7 @@ async function tell(text) {
   }
 
   const lines = [];
-  for (const f of found) {
+  for (const f of found.filter((x) => x.fresh)) {
     // Both stores, always - including the one that just sold it, because the listing has
     // no stock count and would otherwise keep taking orders for a shoe that is gone.
     for (const [shop, o] of Object.entries(f.pair.outlet)) {
@@ -151,7 +163,54 @@ async function tell(text) {
     handled.add(f.tag);
   }
 
+  // One message per order to Timi: the shoe's picture + "don't send it", and whether the
+  // rest of the order still ships from her. Retried next run until the bridge accepts it.
+  const byOrder = new Map();
+  for (const f of found) {
+    const k = `${f.domain}:${f.order.id}`;
+    if (timiSent.has(k)) continue;
+    if (!byOrder.has(k)) byOrder.set(k, []);
+    byOrder.get(k).push(f);
+  }
+  for (const [k, fs_] of byOrder) {
+    const order = fs_[0].order;
+    const homeVariants = new Set(
+      (order.line_items || []).filter((li) => variantIndex.has(String(li.variant_id))).map((li) => String(li.variant_id))
+    );
+    const rest = (order.line_items || []).filter(
+      (li) => !homeVariants.has(String(li.variant_id)) && li.requires_shipping !== false && !/ביטוח/.test(li.title || '')
+    );
+    const tail = rest.length
+      ? 'Send the rest of the order as usual 🙏'
+      : 'There is nothing else in this order, so please don’t send anything 🙏';
+    let ok = true;
+    for (let i = 0; i < fs_.length; i++) {
+      const f = fs_[i];
+      const size = f.li.variant_title || f.pair.size;
+      let text = `Order ${order.name} - don’t send this one (${f.pair.title} size ${size}), I have it at home and I’m shipping it myself.`;
+      if (i === fs_.length - 1) text += ` ${tail}`;
+      let img;
+      const url = (f.pair.outlet[Object.keys(f.pair.outlet).find((s) => resolve(s).domain === f.domain)] || {}).image;
+      if (url) {
+        try {
+          fs.mkdirSync(MEDIA, { recursive: true });
+          const r = await fetch(url);
+          if (r.ok) {
+            img = path.join(MEDIA, `${order.name.replace('#', '')}_${f.li.variant_id}.jpg`);
+            fs.writeFileSync(img, Buffer.from(await r.arrayBuffer()));
+          }
+        } catch (e) {
+          img = undefined;
+        }
+      }
+      ok = (await tell(text, TIMI, img)) && ok;
+    }
+    if (ok) timiSent.add(k);
+    console.log('timi', k, ok);
+  }
+
   save();
+  if (!lines.length) return;
   const text = `נמכר זוג מהבית - צריך לשלוח\n\n${lines.join('\n\n')}`;
   console.log(text);
   console.log('whatsapp:', await tell(text));
