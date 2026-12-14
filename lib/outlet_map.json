@@ -1271,5 +1271,36 @@
         "size": 36.0
       }
     }
+  },
+  {
+    "id": "on-cloudwander-waterproof-navy-olive-42_5",
+    "title": "On Cloudwander Waterproof Navy Olive",
+    "size": 42.5,
+    "outlet": {
+      "station": {
+        "productId": 9345225982123,
+        "title": "On Cloudwander Waterproof Navy Olive",
+        "handle": "on-cloudwander-waterproof-navy-olive-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/on-running-CloudwanderWaterproof-midnight-olive-running-shoes-1.jpg?v=1797246447",
+        "variantId": 49354108207275,
+        "variantTitle": "42.5",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 42.5
+      },
+      "studio": {
+        "productId": 10461851844800,
+        "title": "On Cloudwander Waterproof Navy Olive",
+        "handle": "on-cloudwander-waterproof-navy-olive-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/on-running-CloudwanderWaterproof-midnight-olive-running-shoes-1.jpg?v=1797246452",
+        "variantId": 51372945572032,
+        "variantTitle": "42.5",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 42.5
+      }
+    }
   }
 ]
