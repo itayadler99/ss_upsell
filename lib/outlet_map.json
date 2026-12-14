@@ -1302,5 +1302,36 @@
         "size": 42.5
       }
     }
+  },
+  {
+    "id": "on-cloud-x4-navy-blue-white-42_5",
+    "title": "On Cloud X4 Navy Blue white",
+    "size": 42.5,
+    "outlet": {
+      "station": {
+        "productId": 9345229881515,
+        "title": "On Cloud X4 Navy Blue white",
+        "handle": "on-cloud-x4-navy-blue-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/1797ACC4-EDB2-46D0-A68C-0BE7E9F067C4_4426cf5e-e72a-4ede-830f-3aa7128dc933.jpg?v=1797246533",
+        "variantId": 49354118922411,
+        "variantTitle": "42.5",
+        "price": "249.00",
+        "compareAt": "499.00",
+        "size": 42.5
+      },
+      "studio": {
+        "productId": 10461857153216,
+        "title": "On Cloud X4 Navy Blue white",
+        "handle": "on-cloud-x4-navy-blue-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/1797ACC4-EDB2-46D0-A68C-0BE7E9F067C4_2f25aab1-715e-4d5a-9d5d-06752819b637.jpg?v=1797246536",
+        "variantId": 51372975718592,
+        "variantTitle": "42.5",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 42.5
+      }
+    }
   }
 ]
