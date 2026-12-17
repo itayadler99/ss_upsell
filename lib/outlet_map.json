@@ -1333,5 +1333,67 @@
         "size": 42.5
       }
     }
+  },
+  {
+    "id": "on-cloud-classic-43",
+    "title": "On Cloud Classic",
+    "size": 43.0,
+    "outlet": {
+      "station": {
+        "productId": 9367134339243,
+        "title": "On Cloud Classic",
+        "handle": "on-cloud-classic-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/71E2AB01-D86D-4DF8-B398-702845728B69_adef2b47-fecb-47a0-b089-9fa8e74d2b52.jpg?v=1797504738",
+        "variantId": 49500113961131,
+        "variantTitle": "43",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 43.0
+      },
+      "studio": {
+        "productId": 10478229487808,
+        "title": "On Cloud Classic",
+        "handle": "on-cloud-classic-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/71E2AB01-D86D-4DF8-B398-702845728B69_e43856e0-a156-45ce-ba46-f57de0e630ee.jpg?v=1797504741",
+        "variantId": 51448550195392,
+        "variantTitle": "43",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 43.0
+      }
+    }
+  },
+  {
+    "id": "on-cloud-light-blue-40",
+    "title": "On Cloud Light Blue",
+    "size": 40.0,
+    "outlet": {
+      "station": {
+        "productId": 9367134896299,
+        "title": "On Cloud Light Blue",
+        "handle": "on-cloud-light-blue-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/D3506994-8280-459B-B4F9-7029636F9022_99665fe6-b458-42b5-825f-2f8a77379906.jpg?v=1797504746",
+        "variantId": 49500115501227,
+        "variantTitle": "40",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 40.0
+      },
+      "studio": {
+        "productId": 10478229979328,
+        "title": "On Cloud Light Blue",
+        "handle": "on-cloud-light-blue-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/D3506994-8280-459B-B4F9-7029636F9022_1d4630cc-032d-4cd8-a38f-d49fd79d2a5a.jpg?v=1797504750",
+        "variantId": 51448552489152,
+        "variantTitle": "40",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 40.0
+      }
+    }
   }
 ]
