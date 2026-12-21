@@ -1488,5 +1488,36 @@
         "size": 44.0
       }
     }
+  },
+  {
+    "id": "on-cloud-light-purple-39_5",
+    "title": "On Cloud Light Purple",
+    "size": 39.5,
+    "outlet": {
+      "station": {
+        "productId": 9395365675179,
+        "title": "On Cloud Light Purple",
+        "handle": "on-cloud-light-purple-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/558245E2-AD36-42E7-976D-8B65303C6CC7_ea437dd4-11d0-4df9-b1c1-1bd7bf7eecd6.jpg?v=1797863753",
+        "variantId": 49602893512875,
+        "variantTitle": "39.5",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 39.5
+      },
+      "studio": {
+        "productId": 10494311039168,
+        "title": "On Cloud Light Purple",
+        "handle": "on-cloud-light-purple-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/558245E2-AD36-42E7-976D-8B65303C6CC7_c0bda896-2c20-4a35-8382-e9e9ac2bf513.jpg?v=1797863756",
+        "variantId": 51529113927872,
+        "variantTitle": "39.5",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 39.5
+      }
+    }
   }
 ]
