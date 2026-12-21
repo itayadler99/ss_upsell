@@ -1581,5 +1581,36 @@
         "size": 39.0
       }
     }
+  },
+  {
+    "id": "autry-game-set-match-45",
+    "title": "Autry White Gray Black “GAME SET MATCH”",
+    "size": 45.0,
+    "outlet": {
+      "station": {
+        "productId": 9395368296619,
+        "title": "Autry White Gray Black “GAME SET MATCH”",
+        "handle": "autry-game-set-match-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/F0F0B8A5-BAB1-4A41-A006-6715935E21A8_2553b44b-fa19-4ea3-a7e3-167ccb963768.jpg?v=1797864104",
+        "variantId": 49602909175979,
+        "variantTitle": "45",
+        "price": "249.00",
+        "compareAt": "509.00",
+        "size": 45.0
+      },
+      "studio": {
+        "productId": 10494322016448,
+        "title": "Autry White Gray Black “GAME SET MATCH”",
+        "handle": "autry-game-set-match-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/F0F0B8A5-BAB1-4A41-A006-6715935E21A8_85d6a0a6-d74e-4c01-8f79-40aaff7c1faa.jpg?v=1797864106",
+        "variantId": 51529229926592,
+        "variantTitle": "45",
+        "price": "249.00",
+        "compareAt": "499.00",
+        "size": 45.0
+      }
+    }
   }
 ]
