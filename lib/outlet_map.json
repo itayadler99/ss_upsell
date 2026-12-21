@@ -1519,5 +1519,36 @@
         "size": 39.5
       }
     }
+  },
+  {
+    "id": "on-cloud-5-0-black-white-43",
+    "title": "On cloud 5.0 black white",
+    "size": 43.0,
+    "outlet": {
+      "station": {
+        "productId": 9395367182507,
+        "title": "On cloud 5.0 black white",
+        "handle": "on-cloud-5-0-black-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/4036CE7E-A405-4CAD-9C87-7369165D2B16_3cbbfefc-f03f-407a-894f-72cbbaf0602a.jpg?v=1797863884",
+        "variantId": 49602901278891,
+        "variantTitle": "43",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 43.0
+      },
+      "studio": {
+        "productId": 10494313693376,
+        "title": "On cloud 5.0 black white",
+        "handle": "on-cloud-5-0-black-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/4036CE7E-A405-4CAD-9C87-7369165D2B16_f3cc4676-08cd-40aa-8cef-528c5706d245.jpg?v=1797863887",
+        "variantId": 51529140699328,
+        "variantTitle": "43",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 43.0
+      }
+    }
   }
 ]
