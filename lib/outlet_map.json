@@ -1550,5 +1550,36 @@
         "size": 43.0
       }
     }
+  },
+  {
+    "id": "birkenstock-sandals-taupe-39",
+    "title": "Birkenstock sandals",
+    "size": 39.0,
+    "outlet": {
+      "station": {
+        "productId": 9395367510187,
+        "title": "Birkenstock sandals",
+        "handle": "birkenstock-sandals-taupe-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/BC0EEC4B-B705-4D5A-8612-B86A37C40F33_9f404164-9d67-45d4-ad3c-de71c861851a.jpg?v=1797863965",
+        "variantId": 49602904719531,
+        "variantTitle": "39",
+        "price": "249.00",
+        "compareAt": "429.00",
+        "size": 39.0
+      },
+      "studio": {
+        "productId": 10494317428928,
+        "title": "Birkenstock sandals",
+        "handle": "birkenstock-sandals-taupe-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/BC0EEC4B-B705-4D5A-8612-B86A37C40F33_bfaff606-d047-456a-8bc9-6342ed926eba.jpg?v=1797863969",
+        "variantId": 51529171534016,
+        "variantTitle": "39",
+        "price": "249.00",
+        "compareAt": "419.00",
+        "size": 39.0
+      }
+    }
   }
 ]
