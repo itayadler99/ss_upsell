@@ -1395,5 +1395,67 @@
         "size": 40.0
       }
     }
+  },
+  {
+    "id": "nike-uptempo-2-0-38",
+    "title": "Nike Uptempo 2.0",
+    "size": 38.0,
+    "outlet": {
+      "station": {
+        "productId": 9395363774635,
+        "title": "Nike Uptempo 2.0",
+        "handle": "nike-uptempo-2-0-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/F492F9A4-71A0-4C37-BFD3-BE84544D73D4_9b47cb59-d95d-4914-a10d-85f0591eb04f.jpg?v=1797863575",
+        "variantId": 49602885288107,
+        "variantTitle": "38",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 38.0
+      },
+      "studio": {
+        "productId": 10494309302464,
+        "title": "Nike Uptempo 2.0",
+        "handle": "nike-uptempo-2-0-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/F492F9A4-71A0-4C37-BFD3-BE84544D73D4_8747880d-ea9e-4065-a0a8-b15dcd487f37.jpg?v=1797863579",
+        "variantId": 51529106292928,
+        "variantTitle": "38",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 38.0
+      }
+    }
+  },
+  {
+    "id": "air-force-1-low-white-45",
+    "title": "Air Force 1 Low White",
+    "size": 45.0,
+    "outlet": {
+      "station": {
+        "productId": 9395363872939,
+        "title": "Air Force 1 Low White",
+        "handle": "air-force-1-low-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/24-1-600x600-1_c2e98129-aff3-4a77-b707-1294c9be0d30.png?v=1797863593",
+        "variantId": 49602886074539,
+        "variantTitle": "45",
+        "price": "249.00",
+        "compareAt": "459.00",
+        "size": 45.0
+      },
+      "studio": {
+        "productId": 10494309564608,
+        "title": "Air Force 1 Low White",
+        "handle": "air-force-1-low-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/24-1-600x600-1_e808e340-878d-4c2a-aed8-69acd74bf685.png?v=1797863596",
+        "variantId": 51529106686144,
+        "variantTitle": "45",
+        "price": "249.00",
+        "compareAt": "449.00",
+        "size": 45.0
+      }
+    }
   }
 ]
