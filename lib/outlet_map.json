@@ -1457,5 +1457,36 @@
         "size": 45.0
       }
     }
+  },
+  {
+    "id": "on-cloud-white-grey-44",
+    "title": "On Cloud White Grey",
+    "size": 44.0,
+    "outlet": {
+      "station": {
+        "productId": 9395364331691,
+        "title": "On Cloud White Grey",
+        "handle": "on-cloud-white-grey-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/0CC9F891-CA8A-4B09-ACF3-35066A353A6A_e9c50917-fb57-4197-a0ef-65f752b0c730.jpg?v=1797863625",
+        "variantId": 49602887352491,
+        "variantTitle": "44",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 44.0
+      },
+      "studio": {
+        "productId": 10494309793984,
+        "title": "On Cloud White Grey",
+        "handle": "on-cloud-white-grey-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/0CC9F891-CA8A-4B09-ACF3-35066A353A6A_5da2b528-a633-48ca-9d10-d8f210781af3.jpg?v=1797863628",
+        "variantId": 51529108553920,
+        "variantTitle": "44",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 44.0
+      }
+    }
   }
 ]
