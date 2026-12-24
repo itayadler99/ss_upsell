@@ -1612,5 +1612,67 @@
         "size": 45.0
       }
     }
+  },
+  {
+    "id": "on-cloud-5-0-white-36",
+    "title": "On Cloud 5.0 White",
+    "size": 36.0,
+    "outlet": {
+      "station": {
+        "productId": 9408077562027,
+        "title": "On Cloud 5.0 White",
+        "handle": "on-cloud-5-0-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/E5352957-662E-4E0D-A01B-524C41B053EB_2fb686fe-8595-4d40-a2c7-c86110e30e29.jpg?v=1798138837",
+        "variantId": 49662941298859,
+        "variantTitle": "36",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 36.0
+      },
+      "studio": {
+        "productId": 10507498422464,
+        "title": "On Cloud 5.0 White",
+        "handle": "on-cloud-5-0-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/E5352957-662E-4E0D-A01B-524C41B053EB_ab349f40-7a96-4220-a7f0-f439021c9f25.jpg?v=1798138842",
+        "variantId": 51584577863872,
+        "variantTitle": "36",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 36.0
+      }
+    }
+  },
+  {
+    "id": "on-cloud-5-0-white-37",
+    "title": "On Cloud 5.0 White",
+    "size": 37.0,
+    "outlet": {
+      "station": {
+        "productId": 9408077562027,
+        "title": "On Cloud 5.0 White",
+        "handle": "on-cloud-5-0-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0686/4866/5259/files/E5352957-662E-4E0D-A01B-524C41B053EB_2fb686fe-8595-4d40-a2c7-c86110e30e29.jpg?v=1798138837",
+        "variantId": 49662941331627,
+        "variantTitle": "37",
+        "price": "249.00",
+        "compareAt": "479.00",
+        "size": 37.0
+      },
+      "studio": {
+        "productId": 10507498422464,
+        "title": "On Cloud 5.0 White",
+        "handle": "on-cloud-5-0-white-outlet",
+        "status": "ACTIVE",
+        "image": "https://cdn.shopify.com/s/files/1/0744/2454/9568/files/E5352957-662E-4E0D-A01B-524C41B053EB_ab349f40-7a96-4220-a7f0-f439021c9f25.jpg?v=1798138842",
+        "variantId": 51584577896640,
+        "variantTitle": "37",
+        "price": "249.00",
+        "compareAt": "469.00",
+        "size": 37.0
+      }
+    }
   }
 ]
